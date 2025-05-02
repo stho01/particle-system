@@ -16,7 +16,7 @@ void ParticleEmitter::update(double deltaTime) {
     if (_state != FINISHED && timeSinceLastEmition >= _emitionRatePrSec) {
         _lastEmitionTime = SDL_GetTicks();
 
-        int numberOfParticlesToEmit = (int)timeSinceLastEmition / (int)_emitionRatePrSec;
+        int numberOfParticlesToEmit = std::min(static_cast<int>(timeSinceLastEmition) / static_cast<int>(_emitionRatePrSec), 10000);
         for (int i = 0; i < numberOfParticlesToEmit; i++) {
             emit();
         }
@@ -24,6 +24,8 @@ void ParticleEmitter::update(double deltaTime) {
 
     if (_system->looping == false && SDL_GetTicks() - _systemStartTime >= _system->duration) {
         _state = FINISHED;
+    } else {
+        _state = RUNNING;
     }
 
     // Update particles

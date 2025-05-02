@@ -9,10 +9,10 @@
 
 #include <glm/glm.hpp>
 #include <glm/gtc/type_ptr.hpp>
-#include <imgui/imgui.h>
-#include <imgui/imgui_internal.h>
-#include <imgui/imgui_impl_sdl.h>
-#include <imgui/imgui_impl_sdlrenderer.h>
+#include <imgui.h>
+#include <imgui_internal.h>
+#include <imgui_impl_sdl.h>
+#include <imgui_impl_sdlrenderer.h>
 #include <string>
 #include <sstream>
 #include "BeizerCurve.h"

@@ -1,8 +1,8 @@
 #include "GameBase.h"
 #include <SDL2/SDL_image.h>
-#include <imgui/imgui.h>
-#include <imgui/imgui_impl_sdl.h>
-#include <imgui/imgui_impl_sdlrenderer.h>
+#include <imgui.h>
+#include <imgui_impl_sdl.h>
+#include <imgui_impl_sdlrenderer.h>
 
 GameBase::~GameBase()
 {
@@ -12,8 +12,8 @@ GameBase::~GameBase()
 
     while (!_textures.empty()) {
         auto it = _textures.begin();
-        _textures.erase(it);
         SDL_DestroyTexture(*it);
+        _textures.erase(it);
     }
 
     SDL_DestroyRenderer(_renderer);
