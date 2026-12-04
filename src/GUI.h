@@ -32,7 +32,7 @@ public:
 private:
     static void Begin();
     static void InfoWindow(double deltaTime, int particlesInPool, int deadParticles);
-    static void ParticleSystem();
+    static void ParticleSystemWindow();
     static void End();
     static void ColorEdit(const char* label, RGBAColor* rgbaColor);
 };

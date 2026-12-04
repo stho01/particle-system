@@ -16,7 +16,7 @@ void GUI::Show(double deltaTime, int particlesInPool, int deadParticles) {
         ImGui::ShowDemoWindow();
     }
     InfoWindow(deltaTime, particlesInPool, deadParticles);
-    ParticleSystem();
+    ParticleSystemWindow();
 
     if (ImGui::BeginMainMenuBar())
     {
@@ -49,7 +49,7 @@ void GUI::InfoWindow(double deltaTime, int particlesInPool, int deadParticles) {
     ImGui::End();
 }
 
-void GUI::ParticleSystem() {
+void GUI::ParticleSystemWindow() {
     ImGui::SetNextWindowPos(ImVec2(800, 18), ImGuiCond_Always, ImVec2(0,0));
     ImGui::SetNextWindowSize(ImVec2(400, 783));
     if (ImGui::Begin("Particle System", nullptr, ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoCollapse)) {

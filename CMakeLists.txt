@@ -11,7 +11,13 @@ include_directories(${PROJECT_SOURCE_DIR}/libs/imgui)
 find_package(SDL2 CONFIG REQUIRED)
 find_package(SDL2_image CONFIG REQUIRED)
 #find_package(imgui CONFIG REQUIRED)
-find_package(glm CONFIG REQUIRED)
+find_package(glm CONFIG QUIET)
+if(NOT TARGET glm::glm)
+    # Fall back to the copy vendored in libs/glm
+    message(STATUS "glm package not found, using vendored libs/glm")
+    add_library(glm::glm INTERFACE IMPORTED)
+    target_include_directories(glm::glm INTERFACE ${PROJECT_SOURCE_DIR}/libs)
+endif()
 
 file(GLOB_RECURSE SRC "src/*.cpp" "libs/imgui/*.cpp")
 message(STATUS "Add source files:")
@@ -21,7 +27,9 @@ endforeach()
 message(STATUS "")
 
 add_executable(${PROJECT_NAME} ${SRC})
-target_link_options(${PROJECT_NAME} PRIVATE -mconsole)
+if(MINGW)
+    target_link_options(${PROJECT_NAME} PRIVATE -mconsole)
+endif()
 
 # Link libraries
 target_link_libraries(${PROJECT_NAME} PRIVATE
